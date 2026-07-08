@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>حفل زفاف العريس الغالي</title>
+    <title>مفاجأة حفل العريس الغالي</title>
     <style>
         /* إعدادات الخلفية المتحركة والمليئة بالفعاليات والعمق */
         body {
@@ -17,6 +17,7 @@
             text-align: center;
             overflow-x: hidden;
             position: relative;
+            min-height: 90vh;
         }
 
         /* تحريك ألوان الخلفية */
@@ -24,6 +25,72 @@
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
+        }
+
+        /* شاشة المفاجأة الأولى (صندوق الهدية) */
+        #gift-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f172a, #16213e);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        /* المربع الكبير المحيط بالهدية */
+        .gift-box-wrapper {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 2px dashed #e0b034;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gift-box-wrapper:hover {
+            transform: scale(1.05);
+            border-style: solid;
+        }
+
+        /* أيقونة الهدية الكبيرة وتأثير النبض */
+        .gift-icon {
+            font-size: 100px;
+            animation: pulseGift 1.5s infinite ease-in-out;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        @keyframes pulseGift {
+            0% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(224,176,52,0.4)); }
+            50% { transform: scale(1.15); filter: drop-shadow(0 0 30px rgba(224,176,52,0.8)); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(224,176,52,0.4)); }
+        }
+
+        .gift-title {
+            color: #e0b034;
+            font-size: 2rem;
+            margin: 0 0 10px 0;
+        }
+
+        .gift-desc {
+            color: #ccc;
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        /* إخفاء شاشة الهدية عند النقر */
+        .hide-screen {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
         }
 
         /* وسم الفعاليات (الورد المتساقط) */
@@ -68,7 +135,7 @@
             max-width: 600px;
             margin: 0 auto;
             background: rgba(255, 255, 255, 0.07);
-            backdrop-filter: blur(10px); /* تأثير الزجاج الضبابي */
+            backdrop-filter: blur(10px);
             border: 2px solid rgba(224, 176, 52, 0.5);
             border-radius: 20px;
             padding: 20px;
@@ -177,14 +244,21 @@
 </head>
 <body>
 
-    <!-- عنوان الصفحة -->
+    <!-- الشاشة الأولى: مفاجأة صندوق الهدية -->
+    <div id="gift-screen">
+        <div class="gift-box-wrapper" onclick="openGift()">
+            <div class="gift-icon">🎁</div>
+            <h2 class="gift-title">وصلتك هدية خاصة! ✨</h2>
+            <p class="gift-desc">اضغط على الصندوق لفتح المفاجأة لليلة العمر...</p>
+        </div>
+    </div>
+
+    <!-- الشاشة الثانية: محتوى الحفل الرئيسي (يظهر بعد الضغط على الهدية) -->
     <h1>ليلة فرحتك يا عريسنا الغالي! ✨</h1>
     <p class="subtitle">اليوم نحتفل بك، وقريباً تكتمل فرحتك الكبرى.. ألف مبروك الزواج 🤍</p>
 
-    <!-- حاوية الألبوم الرئيسي -->
     <div class="slider-container">
-
-        <!-- الصور الكبيرة المرتبطة بملفاتك -->
+        <!-- الصور المرتبطة بملفاتك -->
         <div class="mySlides"><img src="teacher1.jpg" alt="صورة العريس 1"></div>
         <div class="mySlides"><img src="teacher2.jpg" alt="صورة العريس 2"></div>
         <div class="mySlides"><img src="teacher3.jpg" alt="صورة العريس 3"></div>
@@ -194,13 +268,11 @@
         <a class="prev" onclick="plusSlides(1)">❯</a>
         <a class="next" onclick="plusSlides(-1)">❮</a>
 
-        <!-- النص المتغير -->
         <div class="caption-container">
             <p id="caption"></p>
         </div>
     </div>
 
-    <!-- الصور المصغرة المرتبطة بملفاتك -->
     <div class="thumbnail-container">
         <img class="thumbnail" src="teacher1.jpg" onclick="currentSlide(1)" alt="يا شبيه الغيم يا وجه الرضا 😍">
         <img class="thumbnail" src="teacher2.jpg" onclick="currentSlide(2)" alt="عسى الفرح في دنيتك دايم يدوم 🌟">
@@ -213,7 +285,19 @@
     </footer>
 
     <script>
-        // --- 1. كود تشغيل وتغيير ألبوم الصور ---
+        // --- 1. وظيفة فتح الهدية وتفعيل الورد المتساقط ---
+        let giftOpened = false;
+
+        function openGift() {
+            // إخفاء شاشة الهدية بنعومة
+            document.getElementById('gift-screen').classList.add('hide-screen');
+            giftOpened = true;
+            
+            // البدء في إنتاج الورد المتساقط بعد فتح الهدية فوراً
+            setInterval(createPetal, 250);
+        }
+
+        // --- 2. كود تشغيل وتغيير ألبوم الصور الرئيسي ---
         let slideIndex = 1;
         showSlides(slideIndex);
 
@@ -230,6 +314,7 @@
             if (n < 1) {slideIndex = slides.length}
             
             for (i = 0; i < slides.length; i++) { slides[i].style.display = "none"; }
+              for (i = 0; i < slides.length; i++) { slides[i].style.display = "none"; }
             for (i = 0; i < dots.length; i++) { dots[i].className = dots[i].className.replace(" active", ""); }
             
             slides[slideIndex-1].style.display = "block";  
@@ -237,10 +322,12 @@
             captionText.innerHTML = dots[slideIndex-1].alt;
         }
 
-        // --- 2. فعاليات الورد والزينة المتساقطة تلقائياً ---
-        const petalTypes = ['🌸', '✨', '🌹', '🤍', '🎉']; // الأشكال المتساقطة
+        // --- 3. فعاليات الورد والزينة المتساقطة تلقائياً ---
+        const petalTypes = ['🌸', '✨', '🌹', '🤍', '🎉', '💍']; 
         
         function createPetal() {
+            if (!giftOpened) return; // لا يبدأ التساقط إلا بعد فتح الهدية
+            
             const petal = document.createElement('div');
             petal.classList.add('petal');
             
@@ -257,8 +344,6 @@
                 petal.remove();
             }, duration * 1000);
         }
-
-        setInterval(createPetal, 300);
     </script>
 
 </body>
