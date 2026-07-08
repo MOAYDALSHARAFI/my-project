@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حفل زفاف العريس الغالي</title>
+    <style>
+        /* إعدادات الخلفية المتحركة والمليئة بالفعاليات والعمق */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(45deg, #0f172a, #1e1b4b, #311042, #111827);
+            background-size: 400% 400%;
+            animation: gradientBg 12s ease infinite; /* حركة الخلفية */
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* تحريك ألوان الخلفية */
+        @keyframes gradientBg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* وسم الفعاليات (الورد المتساقط) */
+        .petal {
+            position: fixed;
+            top: -10px;
+            font-size: 24px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+
+        /* عنوان الحفل مع لمعان ذهبي */
+        h1 {
+            color: #e0b034;
+            font-size: 2.7rem;
+            margin-top: 20px;
+            text-shadow: 0 0 10px rgba(224, 176, 52, 0.5);
+            animation: pulseText 2s infinite alternate;
+        }
+
+        @keyframes pulseText {
+            from { transform: scale(1); text-shadow: 0 0 10px rgba(224, 176, 52, 0.4); }
+            to { transform: scale(1.02); text-shadow: 0 0 20px rgba(224, 176, 52, 0.8); }
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            color: #dddddd;
+            margin-bottom: 30px;
+        }
+
+        /* حاوية الألبوم الرئيسي زجاجية فخمة */
+        .slider-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(10px); /* تأثير الزجاج الضبابي */
+            border: 2px solid rgba(224, 176, 52, 0.5);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            z-index: 10;
+        }
+
+        .mySlides {
+            display: none;
+            animation: fadeEffect 0.8s ease;
+        }
+
+        /* الصورة الكبيرة في المنتصف */
+        .mySlides img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        /* النص أسفل الصورة الكبيرة */
+        .caption-container {
+            margin-top: 15px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #fff;
+            min-height: 40px;
+            text-shadow: 1px 1px 3px #000;
+        }
+
+        /* أزرار التنقل */
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 45%;
+            width: auto;
+            padding: 16px;
+            color: #e0b034;
+            font-weight: bold;
+            font-size: 24px;
+            transition: 0.3s ease;
+            border-radius: 50px;
+            user-select: none;
+            background-color: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(224, 176, 52, 0.5);
+        }
+
+        .prev { right: -25px; }
+        .next { left: -25px; }
+
+        .prev:hover, .next:hover {
+            background-color: #e0b034;
+            color: #1a1a2e;
+            box-shadow: 0 0 15px #e0b034;
+        }
+
+        /* حاوية الصور المصغرة بالأسفل */
+        .thumbnail-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 25px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            opacity: 0.4;
+            transition: 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .thumbnail:hover, .active {
+            opacity: 1;
+            border-color: #e0b034;
+            transform: scale(1.1);
+        }
+
+        footer {
+            margin-top: 50px;
+            font-size: 1rem;
+            color: #b0b0b0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes fadeEffect {
+            from {opacity: 0.3;} 
+            to {opacity: 1;}
+        }
+
+        @media (max-width: 650px) {
+            .mySlides img { height: 380px; }
+            .prev { right: 5px; }
+            .next { left: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- عنوان الصفحة -->
+    <h1>ليلة فرحتك يا عريسنا الغالي! ✨</h1>
+    <p class="subtitle">اليوم نحتفل بك، وقريباً تكتمل فرحتك الكبرى.. ألف مبروك الزواج 🤍</p>
+
+    <!-- حاوية الألبوم الرئيسي -->
+    <div class="slider-container">
+
+        <!-- الصور الكبيرة المرتبطة بملفاتك -->
+        <div class="mySlides"><img src="teacher1.jpg" alt="صورة العريس 1"></div>
+        <div class="mySlides"><img src="teacher2.jpg" alt="صورة العريس 2"></div>
+        <div class="mySlides"><img src="teacher3.jpg" alt="صورة العريس 3"></div>
+        <div class="mySlides"><img src="teacher4.jpg" alt="صورة العريس 4"></div>
+
+        <!-- أزرار التنقل -->
+        <a class="prev" onclick="plusSlides(1)">❯</a>
+        <a class="next" onclick="plusSlides(-1)">❮</a>
+
+        <!-- النص المتغير -->
+        <div class="caption-container">
+            <p id="caption"></p>
+        </div>
+    </div>
+
+    <!-- الصور المصغرة المرتبطة بملفاتك -->
+    <div class="thumbnail-container">
+        <img class="thumbnail" src="teacher1.jpg" onclick="currentSlide(1)" alt="يا شبيه الغيم يا وجه الرضا 😍">
+        <img class="thumbnail" src="teacher2.jpg" onclick="currentSlide(2)" alt="عسى الفرح في دنيتك دايم يدوم 🌟">
+        <img class="thumbnail" src="teacher3.jpg" onclick="currentSlide(3)" alt="أجمل عريس الليلة ربي يحميك 🤍">
+        <img class="thumbnail" src="teacher4.jpg" onclick="currentSlide(4)" alt="بارك الله لكما وجمع بينكما في خير 💍">
+    </div>
+
+    <footer>
+        <p>صُنعت بكل حب للاحتفال بأجمل عريس 🎉</p>
+    </footer>
+
+    <script>
+        // --- 1. كود تشغيل وتغيير ألبوم الصور ---
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        function plusSlides(n) { showSlides(slideIndex += n); }
+        function currentSlide(n) { showSlides(slideIndex = n); }
+
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("mySlides");
+            let dots = document.getElementsByClassName("thumbnail");
+            let captionText = document.getElementById("caption");
+            
+            if (n > slides.length) {slideIndex = 1}    
+            if (n < 1) {slideIndex = slides.length}
+            
+            for (i = 0; i < slides.length; i++) { slides[i].style.display = "none"; }
+            for (i = 0; i < dots.length; i++) { dots[i].className = dots[i].className.replace(" active", ""); }
+            
+            slides[slideIndex-1].style.display = "block";  
+            dots[slideIndex-1].className += " active";
+            captionText.innerHTML = dots[slideIndex-1].alt;
+        }
+
+        // --- 2. فعاليات الورد والزينة المتساقطة تلقائياً ---
+        const petalTypes = ['🌸', '✨', '🌹', '🤍', '🎉']; // الأشكال المتساقطة
+        
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            
+            petal.innerText = petalTypes[Math.floor(Math.random() * petalTypes.length)];
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.fontSize = Math.random() * 15 + 15 + 'px';
+            
+            const duration = Math.random() * 3 + 4; 
+            petal.style.animationDuration = duration + 's';
+            
+            document.body.appendChild(petal);
+            
+            setTimeout(() => {
+                petal.remove();
+            }, duration * 1000);
+        }
+
+        setInterval(createPetal, 300);
+    </script>
+
+</body>
+</html>
